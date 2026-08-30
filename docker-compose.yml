@@ -1,0 +1,35 @@
+# More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
+services:
+  pihole:
+    container_name: pihole
+    # Recomendación pedagógica: fijar versión para evitar roturas por cambios inesperados
+    image: pihole/pihole:2026.07.2
+    ports:
+      # Puerto DNS estándar (debe escuchar tanto en TCP como en UDP)
+      - "53:53/tcp"
+      - "53:53/udp"
+      # Panel de administración web (HTTP / HTTPS)
+      - "80:80/tcp"
+      - "443:443/tcp"
+      # Descomentar si se usa Pi-hole como servidor DHCP:
+      #- "67:67/udp"
+      # Descomentar si se usa Pi-hole como servidor NTP:
+      #- "123:123/udp"
+    environment:
+      # Zona horaria para sincronizar logs y métricas
+      TZ: 'Europe/Madrid'
+      # Contraseña de acceso al panel web de administración
+      FTLCONF_webserver_api_password: 'TuM4gníficaNuev4C0ntraseña'
+      # Escucha en todas las interfaces dentro de la red en modo bridge de Docker
+      FTLCONF_dns_listeningMode: 'ALL'
+    volumes:
+      # Persistencia de bases de datos, listas y configuración
+      - './etc-pihole:/etc/pihole'
+      # Configuración personalizada de dnsmasq (opcional en v6, necesario para migraciones desde v5)
+      #- './etc-dnsmasq.d:/etc/dnsmasq.d'
+    cap_add:
+      # Capacidades de Linux necesarias para gestión de red y reloj del sistema
+      - NET_ADMIN
+      - SYS_TIME
+      - SYS_NICE
+    restart: unless-stopped
