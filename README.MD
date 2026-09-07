@@ -1,7 +1,7 @@
 # Guía de Práctica y Apuntes: Bloqueo de Sitios Maliciosos y Publicidad con Pi-hole en Docker
 
 <p align="center">
-<img src="./images/pi-hole.png" width="500px"/>
+<img src="./images/pi-hole.png" width="200px"/>
 </p>
 
 ---
